@@ -7,7 +7,7 @@ COMPOSE ?= docker compose -f lab/compose.yaml
 LAB_RUN = $(UV) run --locked --group lab
 
 .PHONY: help install test lint format check docs-serve docs-build
-.PHONY: lab-install lab-build lab-serve lab-up lab-down lab-logs lab-smoke
+.PHONY: lab-install lab-build lab-test lab-serve lab-up lab-down lab-logs lab-smoke
 
 help: ## List available commands
 	@awk 'BEGIN { print "Usage: make <target>" } /^## / { print "\n" substr($$0, 4) } /^[a-z-]+:.*## / { split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  %-16s %s\n", $$0, a[2] }' Makefile
@@ -26,7 +26,7 @@ format: ## Apply ruff fixes and formatting
 	$(UV) run --locked ruff check --fix .
 	$(UV) run --locked ruff format .
 
-check: lint test docs-build lab-build ## Lint, test, and build the docs and UI
+check: lint test lab-test docs-build lab-build ## Lint, test, and build the docs and UI
 
 ## Documentation
 docs-serve: ## Preview the documentation with live reload
@@ -45,6 +45,9 @@ lab-build: lab/node_modules/.fde-installed ## Type-check and bundle the React UI
 lab/node_modules/.fde-installed: lab/package.json lab/package-lock.json
 	$(NPM) --prefix lab ci
 	@touch $@
+
+lab-test: lab/node_modules/.fde-installed ## Run the React UI tests
+	$(NPM) --prefix lab test
 
 lab-serve: lab-build ## Run the local desk at http://127.0.0.1:18080
 	$(LAB_RUN) uvicorn lab.service:app --reload --reload-dir lab --port 18080

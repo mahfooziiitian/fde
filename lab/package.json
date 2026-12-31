@@ -2,8 +2,21 @@
   "name": "support-lab",
   "private": true,
   "scripts": {
-    "build": "tsc --noEmit --strict --jsx react-jsx --target es2022 --moduleResolution bundler --module esnext app.tsx && esbuild app.tsx --jsx=automatic --bundle --minify --outfile=dist/app.js"
+    "build": "tsc --noEmit --strict --jsx react-jsx --target es2022 --moduleResolution bundler --module esnext app.tsx && esbuild app.tsx --jsx=automatic --bundle --minify --outfile=dist/app.js",
+    "test": "vitest run"
   },
-  "dependencies": {"react": "^19", "react-dom": "^19"},
-  "devDependencies": {"typescript": "^5", "@types/react": "^19", "@types/react-dom": "^19", "esbuild": "^0.25"}
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.25",
+    "vitest": "^3",
+    "jsdom": "^26",
+    "@testing-library/react": "^16",
+    "@testing-library/dom": "^10"
+  }
 }

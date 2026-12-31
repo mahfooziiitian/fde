@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {createRoot} from "react-dom/client";
 
-function Desk() {
+export function Desk() {
   const [result, show] = useState("");
   const [busy, wait] = useState(false);
   return <>
@@ -37,4 +37,5 @@ function Desk() {
     <p>Human review required. No replies are sent.</p>
   </>;
 }
-createRoot(document.getElementById("root")!).render(<Desk/>);
+const root = document.getElementById("root");
+if (root) createRoot(root).render(<Desk/>);
