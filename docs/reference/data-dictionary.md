@@ -4,6 +4,7 @@ Tables in the lab's SQLite store, plus the `events.csv` input
 (columns `tenant, ticket, account, topic, version`).
 The HTTP interface is in the [API contracts](api-contracts.md).
 
+| Table | Key | Contents |
 | --- | --- | --- |
 | crm | tenant, account | Known account memberships |
 | tickets | tenant, ticket | Current account, normalized topic and highest accepted version |
