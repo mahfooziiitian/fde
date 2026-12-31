@@ -11,3 +11,9 @@ Use a field report when repeated exceptions suggest a product change. Keep it in
 ## Example field report
 
 In the [lab](../tutorials/end-to-end-customer-engagement.md), north 103 lacks a CRM match. The agent correctly sees no accessible ticket, but the operator cannot distinguish a feed issue from normal exclusions. Propose an aggregate unmatched-record counter visible only to authorized operators. Acceptance requires one unmatched record after replay and unchanged agent responses. Confirm demand elsewhere before prioritizing a shared dashboard.
+
+## Done when
+
+- The report states frequency, severity and workaround, separating observed counts from estimates.
+- A second team reproduced it, or the report says it did not.
+- A regression check and an owner are named, and the product owner's decision is tracked.

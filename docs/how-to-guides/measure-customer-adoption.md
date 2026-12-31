@@ -13,3 +13,9 @@ Define an eligible case before collecting events. Count each case once in a fixe
 4. Hold expansion while investigating rework. Assign a reviewer to sample reopened cases and repeat the comparison next week.
 
 Submit the denominators, missing data, decision and next review date. Use the [change management model](../explanation/customer-change-management.md) to choose an intervention.
+
+## Done when
+
+- Denominators, missing data and the eligible-case definition are submitted with the figures.
+- A decision (expand, hold or intervene) and the next review date are recorded.
+- Impact claims compare against a pre-pilot cohort, not the previous week alone.

@@ -13,3 +13,9 @@ Prepare the [support desk](../tutorials/end-to-end-customer-engagement.md), a sa
 If the service fails, announce the failure, demonstrate the manual fallback and label any saved capture. Use the [sensitivity calculation](estimate-business-value-and-roi.md) for the cost objection.
 
 Close by recording the decision, owner, date and evidence required to expand. Ask the listener to repeat the main limitation. Revise the demo if they believe it can issue refunds.
+
+## Done when
+
+- The decision, owner, date and evidence required to expand are recorded.
+- The listener has repeated the main limitation correctly.
+- Any saved capture was labelled as such.

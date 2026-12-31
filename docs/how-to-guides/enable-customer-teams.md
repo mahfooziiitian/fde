@@ -14,3 +14,9 @@ Delivery is complete only when the customer can operate and extend the result.
 6. Review after 30 days: what broke, what was unused, what to improve.
 7. Extract reusable assets (templates, connectors, checklists) and have a
    second engineer apply them to test reuse.
+
+## Done when
+
+- The customer owner and backup performed deploy, credential rotation, log reading and an evaluation run without help.
+- A runbook and escalation path exist in the customer's workspace.
+- A 30-day review is scheduled and a second engineer has reused at least one extracted asset.

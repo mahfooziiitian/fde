@@ -14,3 +14,9 @@ accountable owner decide. Avoid silently absorbing extra work, which hides risk
 and erodes trust, and avoid refusing without offering an alternative.
 
 Confirm the change by asking the sponsor and operator to describe the same acceptance test. If they disagree, [resolve the decision](handle-stakeholder-conflicts.md) before starting work.
+
+## Done when
+
+- The decision owner has accepted or declined the change in writing, with the residual risk named.
+- Sponsor and operator describe the same acceptance test.
+- Scope record, tests and demo script are updated together.
