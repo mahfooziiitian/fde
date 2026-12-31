@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Skills, learning roadmaps, proof-of-concepts, and demos for the Forward Deployed Engineer role."
 authors = [{ name = "mahfooz_iiitian", email = "mahfooz.iiitian@gmail.com" }]
 readme = "README.md"
+license-files = ["LICENSE"]
 requires-python = ">=3.11,<4.0"
 dependencies = []
 

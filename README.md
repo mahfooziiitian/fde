@@ -24,5 +24,5 @@ Use synthetic data only. Demo identities are public. Run `make test` for API and
 | `tests/` | API and data tests for the lab |
 | `.agents/skills/` | Portable agent skills for discovery, roadmaps, PoCs, demos, and placement |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. No license has
-been chosen yet; add a `LICENSE` file before accepting outside contributions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before making changes. This is personal
+work; all rights are reserved (see [LICENSE](LICENSE)).
