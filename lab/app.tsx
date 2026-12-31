@@ -15,14 +15,14 @@ export function Desk() {
 					wait(true);
 					show("Looking up ticket…");
 					try {
-						const response = await fetch("/tickets/" + data.get("ticket"), {
+						const response = await fetch(`/tickets/${data.get("ticket")}`, {
 							signal: AbortSignal.timeout(10000),
-							headers: { Authorization: "Bearer " + data.get("identity") },
+							headers: { Authorization: `Bearer ${data.get("identity")}` },
 						});
 						const body = await response.json();
 						show(
 							response.ok
-								? (body.citation ?? "No match") + " · " + body.draft
+								? `${body.citation ?? "No match"} · ${body.draft}`
 								: typeof body.detail === "string"
 									? body.detail
 									: "Check the ticket number.",
