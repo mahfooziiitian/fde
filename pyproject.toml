@@ -1,18 +1,23 @@
-[tool.poetry]
-name = "github-action-poetry"
+[project]
+name = "fde"
 version = "0.1.0"
-description = ""
-authors = ["mahfooz_iiitian <mahfooz.iiitian@gmail.com>"]
+description = "Skills, learning roadmaps, proof-of-concepts, and demos for the Forward Deployed Engineer role."
+authors = [{ name = "mahfooz_iiitian", email = "mahfooz.iiitian@gmail.com" }]
 readme = "README.md"
-package-mode = false
+requires-python = ">=3.11,<4.0"
+dependencies = []
 
-[tool.poetry.dependencies]
-python = "^3.11"
+[dependency-groups]
+dev = [
+    "pytest>=8.3.2,<9",
+    "zensical>=0.1.8",
+]
+lab = [
+    "fastapi>=0.170.9",
+    "httpx2>=2.18.4",
+    "uvicorn>=0.58.0",
+]
 
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.3.2"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]

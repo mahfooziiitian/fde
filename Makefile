@@ -1,0 +1,55 @@
+.DEFAULT_GOAL := help
+
+UV ?= uv
+DOCS_PORT ?= 8001
+NPM ?= $(if $(shell command -v npm),npm,$(UV) tool run --from nodejs-wheel npm)
+COMPOSE ?= docker compose -f lab/compose.yaml
+LAB_RUN = $(UV) run --locked --group lab
+
+.PHONY: help install test check docs-serve docs-build
+.PHONY: lab-install lab-build lab-serve lab-up lab-down lab-logs lab-smoke
+
+help: ## List available commands
+	@awk 'BEGIN { print "Usage: make <target>" } /^## / { print "\n" substr($$0, 4) } /^[a-z-]+:.*## / { split($$0, a, "## "); sub(/:.*/, "", $$0); printf "  %-16s %s\n", $$0, a[2] }' Makefile
+
+install: ## Sync Python dependencies from uv.lock
+	$(UV) sync --locked
+
+test: ## Run API and data tests (PYTEST_ARGS="-q" for quiet output)
+	$(LAB_RUN) python -m pytest $(PYTEST_ARGS)
+
+check: test docs-build lab-build ## Run tests and build the docs and UI
+
+## Documentation
+docs-serve: ## Preview the documentation with live reload
+	$(UV) run --locked zensical serve --dev-addr 127.0.0.1:$(DOCS_PORT)
+
+docs-build: ## Build the documentation from scratch
+	$(UV) run --locked zensical build --clean
+
+## Native support desk
+lab-install: lab/node_modules/.fde-installed ## Install Python and JavaScript lab dependencies
+	$(UV) sync --locked --group lab
+
+lab-build: lab/node_modules/.fde-installed ## Type-check and bundle the React UI
+	$(NPM) --prefix lab run build
+
+lab/node_modules/.fde-installed: lab/package.json lab/package-lock.json
+	$(NPM) --prefix lab ci
+	@touch $@
+
+lab-serve: lab-build ## Run the local desk at http://127.0.0.1:18080
+	$(LAB_RUN) uvicorn lab.service:app --reload --reload-dir lab --port 18080
+
+## Docker Compose
+lab-up: ## Build and start the desk at http://127.0.0.1:18080
+	$(COMPOSE) up --build --wait
+
+lab-down: ## Stop and remove the desk containers
+	$(COMPOSE) down
+
+lab-logs: ## Follow desk logs
+	$(COMPOSE) logs --follow desk
+
+lab-smoke: ## Verify the running desk returns the expected citation
+	@curl -fsS -H 'Authorization: Bearer north-demo' http://127.0.0.1:18080/tickets/101 | grep -F 'N-7'

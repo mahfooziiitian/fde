@@ -1,0 +1,99 @@
+site_name: Forward Deployed Engineer
+site_description: Learning roadmaps, agent skills, and practical guides for forward deployed engineers.
+repo_url: https://github.com/mahfooziiitian/fde
+repo_name: mahfooziiitian/fde
+docs_dir: docs
+
+theme:
+  name: material
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Tutorials:
+      - Overview: tutorials/index.md
+      - Support desk capstone: tutorials/end-to-end-customer-engagement.md
+      - Debug a Python service: tutorials/production-python-engineering.md
+      - Reconcile ticket events with SQL: tutorials/sql-and-data-engineering.md
+      - Connect support systems: tutorials/enterprise-system-integration.md
+      - Replay a failed delivery: tutorials/distributed-system-design.md
+      - Test the React workflow: tutorials/full-stack-application-development.md
+      - Package and release the desk: tutorials/cloud-infrastructure-and-devops.md
+      - Recover from a knowledge outage: tutorials/production-observability-and-sre.md
+      - FDE and AI Architect roadmap: tutorials/fde-ai-architect-agent-roadmap.md
+      - FDE foundations learning path: tutorials/fde-foundations-learning-path.md
+      - Cloud, integration, and data: tutorials/cloud-integration-and-data-foundations.md
+      - Local inference: tutorials/local-inference-and-open-models.md
+      - Claude Agent SDK and Deep Agents: tutorials/claude-agent-sdk-and-deep-agents.md
+      - LangGraph and enterprise context: tutorials/langgraph-enterprise-context.md
+      - AgentCore Runtime: tutorials/agentcore-runtime.md
+  - How-to guides:
+      - Overview: how-to-guides/index.md
+      - Manage a mid-pilot scope change: how-to-guides/manage-scope-changes.md
+      - Resolve stakeholder conflicts: how-to-guides/handle-stakeholder-conflicts.md
+      - Estimate pilot value and ROI: how-to-guides/estimate-business-value-and-roi.md
+      - Deliver a five-minute executive demo: how-to-guides/deliver-an-executive-demo.md
+      - Measure adoption after launch: how-to-guides/measure-customer-adoption.md
+      - Submit actionable product feedback: how-to-guides/submit-product-feedback.md
+      - Responsible agent engineering: how-to-guides/responsible-agent-engineering.md
+      - Run a discovery workshop: how-to-guides/run-customer-discovery-workshop.md
+      - Move a prototype to production: how-to-guides/move-a-prototype-to-production.md
+      - Troubleshoot a live issue: how-to-guides/troubleshoot-a-live-customer-issue.md
+      - Enable customer teams: how-to-guides/enable-customer-teams.md
+  - Reference:
+      - Overview: reference/index.md
+      - FDE practice sequence: reference/fde-competency-matrix.md
+      - Capstone assessment rubric: reference/fde-assessment-rubric.md
+      - Engagement records: reference/customer-engagement-templates.md
+      - Production readiness checklist: reference/production-readiness-checklist.md
+      - Agent skills: reference/agent-skills.md
+      - FDE and AI Architect skills: reference/fde-ai-architect-skills.md
+      - Forward Deployed Professional program: reference/program-overview.md
+      - FDE glossary: reference/fde-glossary.md
+      - FDE vs related roles: reference/fde-vs-related-roles.md
+  - Explanation:
+      - Overview: explanation/index.md
+      - Enterprise integration patterns: explanation/enterprise-architecture-patterns.md
+      - How industry workflows change the design: explanation/industry-domain-knowledge.md
+      - Why rollout and adoption diverge: explanation/customer-change-management.md
+      - Forward Deployed Engineer role: explanation/forward-deployed-engineer-role.md
+      - Compliance and data privacy: explanation/compliance-and-data-privacy.md
+      - AI engineering frontier: explanation/ai-engineering-frontier.md
+      - Agent teams and improvement: explanation/agent-teams-and-recursive-improvement.md

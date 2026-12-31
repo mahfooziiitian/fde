@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!uv.lock
+!lab/
+lab/*
+!lab/package*.json
+!lab/app.tsx
+!lab/service.py
+!lab/index.html
+!lab/events.csv

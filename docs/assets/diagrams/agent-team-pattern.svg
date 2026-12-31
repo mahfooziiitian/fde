@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Bounded agent team pattern</title>
+  <desc id="desc">A supervisor assigns read-only tasks to specialist agents, checks their results, and asks a human to approve consequential actions. All agents use scoped tools and emit traces.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 12; }
+      .worker { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2; rx: 12; }
+      .gate { fill: #fef3c7; stroke: #92400e; stroke-width: 2; rx: 12; }
+      .label { font: 600 18px sans-serif; fill: #0f172a; text-anchor: middle; }
+      .detail { font: 14px sans-serif; fill: #334155; text-anchor: middle; }
+      .arrow { fill: none; stroke: #334155; stroke-width: 2.5; marker-end: url(#arrow); }
+      .back { fill: none; stroke: #64748b; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="500" y="38" class="label">A bounded team: delegate reads, centralize decisions</text>
+
+  <rect x="355" y="75" width="290" height="88" class="box"/>
+  <text x="500" y="111" class="label">Supervisor / workflow</text>
+  <text x="500" y="137" class="detail">decompose · assign · verify · synthesize</text>
+
+  <rect x="70" y="240" width="235" height="95" class="worker"/>
+  <text x="187" y="279" class="label">Context researcher</text>
+  <text x="187" y="306" class="detail">scoped, read-only MCP tools</text>
+
+  <rect x="382" y="240" width="235" height="95" class="worker"/>
+  <text x="499" y="279" class="label">Evidence checker</text>
+  <text x="499" y="306" class="detail">verify sources + missing data</text>
+
+  <rect x="695" y="240" width="235" height="95" class="worker"/>
+  <text x="812" y="279" class="label">Policy reviewer</text>
+  <text x="812" y="306" class="detail">check constraints + escalation</text>
+
+  <path d="M430 165 C360 190 265 205 205 235" class="arrow"/>
+  <path d="M500 165 V235" class="arrow"/>
+  <path d="M570 165 C640 190 735 205 795 235" class="arrow"/>
+  <path d="M305 285 H375" class="back"/>
+  <path d="M617 285 H688" class="back"/>
+
+  <rect x="355" y="405" width="290" height="80" class="gate"/>
+  <text x="500" y="438" class="label">Human approval gate</text>
+  <text x="500" y="462" class="detail">required before write / external action</text>
+  <path d="M500 340 V400" class="arrow"/>
+
+  <rect x="70" y="405" width="235" height="80" class="box"/>
+  <text x="187" y="438" class="label">Shared state</text>
+  <text x="187" y="462" class="detail">thread-scoped checkpoints</text>
+  <path d="M390 163 C330 250 255 325 215 400" class="back"/>
+
+  <rect x="695" y="405" width="235" height="80" class="box"/>
+  <text x="812" y="438" class="label">Evaluation + traces</text>
+  <text x="812" y="462" class="detail">per-agent and end-to-end</text>
+  <path d="M610 163 C700 245 780 320 805 400" class="back"/>
+
+  <text x="500" y="530" class="detail">Use parallel agents only when independent work offsets coordination and review cost.</text>
+</svg>
