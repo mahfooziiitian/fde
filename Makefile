@@ -100,13 +100,13 @@ lab-ps: ## Show desk container status
 	$(COMPOSE) ps
 
 lab-smoke: ## Verify the running desk returns the expected citation
-	@curl -fsS $(E2E_URL via LAB_PORT)/ready
-	@curl -fsS -H 'Authorization: Bearer north-demo' $(E2E_URL via LAB_PORT)/tickets/101 | grep -F 'N-7'
-	@curl -fsS -H 'Authorization: Bearer south-demo' $(E2E_URL via LAB_PORT)/tickets/101 | grep -F 'S-2'
+	@curl -fsS $(LAB_URL)/ready
+	@curl -fsS -H 'Authorization: Bearer north-demo' $(LAB_URL)/tickets/101 | grep -F 'N-7'
+	@curl -fsS -H 'Authorization: Bearer south-demo' $(LAB_URL)/tickets/101 | grep -F 'S-2'
 
 lab-outage: ## Restart the desk with the knowledge outage drill enabled
 	LAB_OUTAGE=1 $(COMPOSE) up --build -d --force-recreate
-	@curl -fsS --retry-all-errors --retry 10 --retry-connrefused --retry-delay 1 $(E2E_URL via LAB_PORT)/ -o /dev/null
+	@curl -fsS --retry-all-errors --retry 10 --retry-connrefused --retry-delay 1 $(LAB_URL)/ -o /dev/null
 
 ## Evaluation
 evaluate: ## Run the offline manufacturing benchmark
