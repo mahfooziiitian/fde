@@ -17,3 +17,7 @@ assume the reader has basic familiarity with the subject.
 - [Deliver a five-minute executive demo](deliver-an-executive-demo.md)
 - [Measure adoption after launch](measure-customer-adoption.md)
 - [Submit actionable product feedback](submit-product-feedback.md)
+- [Release and roll back the lab](operate-the-lab.md)
+- [Troubleshoot the development environment](troubleshoot-development-environment.md)
+- [Investigate production regressions](investigate-production-regressions.md)
+- [Deploy the private evaluation job](deploy-evaluation.md)

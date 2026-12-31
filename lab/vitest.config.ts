@@ -1,3 +1,8 @@
-import {defineConfig} from "vitest/config";
+import { defineConfig } from "vitest/config";
 
-export default defineConfig({esbuild: {jsx: "automatic"}});
+export default defineConfig({
+	test: {
+		include: ["*.test.tsx"],
+		coverage: { include: ["app.tsx"], thresholds: { lines: 85 } },
+	},
+});

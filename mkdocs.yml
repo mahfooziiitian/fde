@@ -51,6 +51,9 @@ nav:
   - Home: index.md
   - Tutorials:
       - Overview: tutorials/index.md
+      - Build an AI evaluation harness: tutorials/build-ai-evaluation-harness.md
+      - Build a RAG pipeline: tutorials/build-rag-pipeline.md
+      - Deploy a production agent: tutorials/deploy-production-agent.md
       - Support desk capstone: tutorials/end-to-end-customer-engagement.md
       - Debug a Python service: tutorials/production-python-engineering.md
       - Reconcile ticket events with SQL: tutorials/sql-and-data-engineering.md
@@ -68,6 +71,10 @@ nav:
       - AgentCore Runtime: tutorials/agentcore-runtime.md
   - How-to guides:
       - Overview: how-to-guides/index.md
+      - Deploy the private evaluation job: how-to-guides/deploy-evaluation.md
+      - Release and roll back the lab: how-to-guides/operate-the-lab.md
+      - Troubleshoot the development environment: how-to-guides/troubleshoot-development-environment.md
+      - Investigate production regressions: how-to-guides/investigate-production-regressions.md
       - Manage a mid-pilot scope change: how-to-guides/manage-scope-changes.md
       - Resolve stakeholder conflicts: how-to-guides/handle-stakeholder-conflicts.md
       - Estimate pilot value and ROI: how-to-guides/estimate-business-value-and-roi.md
@@ -81,17 +88,21 @@ nav:
       - Enable customer teams: how-to-guides/enable-customer-teams.md
   - Reference:
       - Overview: reference/index.md
+      - API contracts: reference/api-contracts.md
+      - Configuration: reference/configuration.md
+      - Data dictionary: reference/data-dictionary.md
       - FDE practice sequence: reference/fde-competency-matrix.md
       - Capstone assessment rubric: reference/fde-assessment-rubric.md
       - Engagement records: reference/customer-engagement-templates.md
       - Production readiness checklist: reference/production-readiness-checklist.md
       - Agent skills: reference/agent-skills.md
       - FDE and AI Architect skills: reference/fde-ai-architect-skills.md
-      - Forward Deployed Professional program: reference/program-overview.md
+      - FDE self-study curriculum: reference/program-overview.md
       - FDE glossary: reference/fde-glossary.md
       - FDE vs related roles: reference/fde-vs-related-roles.md
   - Explanation:
       - Overview: explanation/index.md
+      - Support desk architecture: explanation/support-desk-architecture.md
       - Enterprise integration patterns: explanation/enterprise-architecture-patterns.md
       - How industry workflows change the design: explanation/industry-domain-knowledge.md
       - Why rollout and adoption diverge: explanation/customer-change-management.md

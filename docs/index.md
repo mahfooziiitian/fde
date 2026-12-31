@@ -3,7 +3,7 @@
 This site brings together skills, learning roadmaps, proof-of-concepts, and
 demos for the Forward Deployed Engineer role.
 
-Start with the [Forward Deployed Professional program](reference/program-overview.md)
+Start with the [FDE self-study curriculum](reference/program-overview.md)
 and its [customer-engagement roadmap](tutorials/fde-ai-architect-agent-roadmap.md),
 then explore the [AI engineering frontier](explanation/ai-engineering-frontier.md)
 and its focused tutorials.

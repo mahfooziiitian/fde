@@ -9,8 +9,8 @@ first example from start to finish.
   — a guided client engagement followed by an independently led capstone.
 - [FDE foundations learning path](fde-foundations-learning-path.md)
   — customer delivery, AI essentials, system design, and interview practice.
-- [Forward Deployed Professional program overview](../reference/program-overview.md)
-  — audience, delivery format, role coverage, and included outcomes.
+- [FDE self-study curriculum](../reference/program-overview.md)
+  — engagements, roles and portfolio evidence.
 
 ## Hands-on topics
 
@@ -30,3 +30,6 @@ first example from start to finish.
 - [Test the React workflow](full-stack-application-development.md)
 - [Package and release the desk](cloud-infrastructure-and-devops.md)
 - [Recover from a knowledge outage](production-observability-and-sre.md)
+- [Build an AI evaluation harness](build-ai-evaluation-harness.md)
+- [Build a RAG pipeline](build-rag-pipeline.md)
+- [Deploy a production agent](deploy-production-agent.md)

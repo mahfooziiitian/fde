@@ -7,12 +7,13 @@ UV ?= uv
 DOCS_PORT ?= 8001
 LAB_PORT ?= 18080
 LAB_URL = http://127.0.0.1:$(LAB_PORT)
-NPM ?= $(if $(shell command -v npm),npm,$(UV) tool run --from nodejs-wheel npm)
+NPM ?= $(if $(shell command -v npm),npm,$(UV) tool run --from nodejs-wheel==24.19.0 npm)
 COMPOSE ?= docker compose -f lab/compose.yaml
-export LAB_PORT
+export LAB_PORT LAB_URL
+CI_PORT ?= 18081
 LAB_RUN = $(UV) run --locked --group lab
 
-.PHONY: help install hooks test lint format check ci clean
+.PHONY: help install hooks test test-e2e lint format check ci clean evaluate
 .PHONY: docs-serve docs-build
 .PHONY: lab-install lab-build lab-test lab-serve lab-up lab-down lab-logs lab-ps lab-smoke lab-outage
 
@@ -27,22 +28,38 @@ hooks: install ## Install the pre-commit git hooks
 	$(UV) run --locked pre-commit install
 
 test: ## Run API and data tests (PYTEST_ARGS="-q" for quiet output)
-	$(LAB_RUN) python -m pytest $(PYTEST_ARGS)
+	$(LAB_RUN) python -m pytest --cov --cov-fail-under=85 --cov-report=term-missing $(PYTEST_ARGS)
 
-lint: ## Lint and check formatting
+test-e2e: ## Run HTTP end-to-end tests against a running desk (uses LAB_PORT)
+	E2E_URL=$(LAB_URL) $(LAB_RUN) python -m pytest tests/e2e --no-cov $(PYTEST_ARGS)
+
+lint: lab/node_modules/.fde-installed ## Lint and check formatting
 	$(UV) run --locked ruff check .
 	$(UV) run --locked ruff format --check .
+	$(LAB_RUN) mypy --strict lab/service.py lab/evaluation.py lab/worker.py lab/connector.py
+	$(NPM) --prefix lab run lint
 
-format: ## Apply ruff fixes and formatting
+format: lab/node_modules/.fde-installed ## Apply Python and frontend formatting
 	$(UV) run --locked ruff check --fix .
 	$(UV) run --locked ruff format .
+	$(NPM) --prefix lab run format
 
 check: lint test lab-test docs-build lab-build ## Lint, test, and build the docs and UI
 
-ci: install check ## Run what CI runs: sync, then every check
+.NOTPARALLEL: ci check
+ci: check ## Run checks plus isolated Docker, browser and recovery tests
+	$(UV) tool run --from cfn-lint==1.64.0 cfn-lint infrastructure/evaluation.yaml
+	$(NPM) --prefix lab run chromium
+	@export COMPOSE_PROJECT_NAME=fde-ci-$$$$ LAB_PORT=$(CI_PORT) LAB_OUTAGE=0; \
+	trap '$(COMPOSE) down' EXIT; \
+	$(MAKE) LAB_PORT=$(CI_PORT) lab-up lab-smoke; \
+	LAB_URL=http://127.0.0.1:$(CI_PORT) $(NPM) --prefix lab run browser; \
+	$(MAKE) LAB_PORT=$(CI_PORT) lab-outage; \
+	test "$$(curl -sS -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer north-demo' http://127.0.0.1:$(CI_PORT)/tickets/101)" = 503; \
+	$(MAKE) LAB_PORT=$(CI_PORT) lab-up lab-smoke
 
 clean: ## Remove build output and caches
-	rm -rf site lab/dist .pytest_cache .ruff_cache .mypy_cache
+	rm -rf site lab/dist .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov lab/coverage lab/test-results
 	find . -name __pycache__ -type d -not -path './.venv/*' -not -path './lab/node_modules/*' -prune -exec rm -rf {} +
 
 ## Documentation
@@ -83,7 +100,14 @@ lab-ps: ## Show desk container status
 	$(COMPOSE) ps
 
 lab-smoke: ## Verify the running desk returns the expected citation
-	@curl -fsS -H 'Authorization: Bearer north-demo' $(LAB_URL)/tickets/101 | grep -F 'N-7'
+	@curl -fsS $(E2E_URL via LAB_PORT)/ready
+	@curl -fsS -H 'Authorization: Bearer north-demo' $(E2E_URL via LAB_PORT)/tickets/101 | grep -F 'N-7'
+	@curl -fsS -H 'Authorization: Bearer south-demo' $(E2E_URL via LAB_PORT)/tickets/101 | grep -F 'S-2'
 
 lab-outage: ## Restart the desk with the knowledge outage drill enabled
-	LAB_OUTAGE=1 $(COMPOSE) up --build --wait --force-recreate
+	LAB_OUTAGE=1 $(COMPOSE) up --build -d --force-recreate
+	@curl -fsS --retry-all-errors --retry 10 --retry-connrefused --retry-delay 1 $(E2E_URL via LAB_PORT)/ -o /dev/null
+
+## Evaluation
+evaluate: ## Run the offline manufacturing benchmark
+	$(UV) run --locked python -m lab.evaluation

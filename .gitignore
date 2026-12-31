@@ -187,3 +187,6 @@ Thumbs.db
 
 # Scratch
 tmp/
+
+/evaluation.zip
+/report.json

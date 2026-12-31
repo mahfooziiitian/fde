@@ -17,3 +17,4 @@ and tradeoffs without focusing on a step-by-step task.
 - [Enterprise integration patterns](enterprise-architecture-patterns.md)
 - [How industry workflows change the design](industry-domain-knowledge.md)
 - [Why rollout and adoption diverge](customer-change-management.md)
+- [Support desk architecture](support-desk-architecture.md)

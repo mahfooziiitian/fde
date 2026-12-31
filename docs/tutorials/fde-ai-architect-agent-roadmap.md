@@ -21,17 +21,10 @@ Each concept follows the same sequence:
 2. Apply it using the Claude stack in the client engagement.
 3. Map the design to other providers and frameworks so the skill transfers.
 
-All program build labs use Claude. LangGraph, other agent frameworks, local
-models, and AWS Bedrock AgentCore are useful comparison and optional deep-dive
-topics; they are not prerequisites for the Claude-based capstone.
-
-## Program format
-
-The sequence is organized by engagement milestones, not a fixed number of
-weeks. Course delivery includes 12 live sessions, 7 office hours, 5 build
-labs, 40 self-study modules, and one Demo Day. Use the [program
-overview](../reference/program-overview.md) for the role mapping, support
-format, and certification details.
+The Claude exercises are one possible implementation track. For offline
+practice use the [support desk](end-to-end-customer-engagement.md) and the
+[manufacturing benchmark](build-ai-evaluation-harness.md). Follow the
+[self-study overview](../reference/program-overview.md) at your own pace.
 
 ## Engagement one: guided client delivery
 
@@ -150,14 +143,14 @@ cost rather than assuming it is reusable because it exists.
 ## Engagement two: independent capstone
 
 Lead a second engagement on your own: discover and qualify a problem, agree on
-scope, build the Claude-based solution, evaluate it, and present a deployment
+scope, build the chosen solution, evaluate it, and present a deployment
 and adoption plan. Choose a problem that can be demonstrated safely without
 exposing customer data or intellectual property.
 
 The capstone deliverables are:
 
-- A public, open-source project on GitHub, using synthetic or explicitly
-  cleared data and code
+- A private project with synthetic data. For a public portfolio, use your own
+  work and confirm publication rights for every component
 - A handoff pack with architecture, evaluation results, security decisions,
   runbook, limitations, and next steps
 - A demo and executive readout
@@ -165,20 +158,14 @@ The capstone deliverables are:
 - Evidence of whether a reusable asset from the first engagement helped, and
   what it cost to adapt and maintain
 
-## Assessment and credentials
+## Assessment
 
-Practice is scored on discovery, scoping, technical sign-off, evaluation, and
-executive communication. The program also prepares learners for Claude
-**Developer: Foundations** and **Architect: Foundations** certifications.
-Preparation is not a guarantee of passing either exam.
-
-For assessment criteria, delivery counts, certification practice resources,
-the program certificate, and its intended audience, see the [program
-overview](../reference/program-overview.md).
+Use the [capstone rubric](../reference/fde-assessment-rubric.md) to review
+the work with a peer. Attach the build version, evidence and unresolved risks.
 
 ## Cross-stack transfer
 
-The course's hands-on work stays on Claude. The concepts transfer:
+For a Claude implementation, test how the concepts transfer.
 
 - Compare the Claude Agent SDK harness with other agent harnesses.
 - Map MCP tools to enterprise gateways and other integration approaches.

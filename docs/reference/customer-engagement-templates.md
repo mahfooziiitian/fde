@@ -25,4 +25,4 @@ Example decision: defer automated refunds. Reconsider when the payments owner su
 
 Build and environment • start and stop commands • data lineage • alerts and escalation owner • recovery evidence • known limitations • adoption denominator • receiving operator and backup • date of unassisted rehearsal.
 
-Example limitation: every lookup reconstructs the synthetic snapshot. There is no persistent ticket history. See the [release checklist](production-readiness-checklist.md).
+Example limitation: the default mode reconstructs each snapshot. Optional SQLite storage retains current tickets and change notices. See the [release checklist](production-readiness-checklist.md).

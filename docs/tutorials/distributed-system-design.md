@@ -14,9 +14,25 @@ db.close()
 PY
 ```
 
-Expect `('review', 3)` three times. This protects the current row inside one database. The desk rebuilds its snapshot on each request, so restarting cannot demonstrate durable recovery.
+Expect `('review', 3)` three times. This protects the current row inside one database. The default desk uses an in-memory snapshot. Switch to two SQLite files for a crash drill.
 
-Sketch a durable worker with a queue and persistent database. Commit the version and pending notification together, then acknowledge. Have the sender reuse a stable operation ID. Inject a failure after sending and before marking completion. Explain how a recipient that ignores operation IDs could still send two replies.
+## Recover after a committed delivery
+
+Run each line separately from the repository root. The first worker invocation
+intentionally raises an interruption after writing one notice.
+
+```bash
+work=$(mktemp -d)
+uv run --group lab python -m lab.worker "$work/source.sqlite" "$work/sink.sqlite" --interrupt
+uv run --group lab python -m lab.worker "$work/source.sqlite" "$work/sink.sqlite"
+uv run --group lab python -m lab.worker "$work/source.sqlite" "$work/sink.sqlite"
+```
+
+Expect four new inbox rows on recovery and zero on the final run. Five
+distinct versions survive from six input rows. The receiver deduplicates by
+tenant, ticket and version, so retrying the unacknowledged notice is safe.
+The worker exits on failure. A supervisor would need a retry limit and an
+escalation policy. Explain why email delivery might behave differently.
 
 Submit a sequence diagram covering retry limits, delayed retries, dead-letter review and a metric for oldest queued event. Decide when stale guidance should be withheld.
 

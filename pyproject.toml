@@ -14,10 +14,13 @@ dev = [
     "ruff>=0.8",
     "pytest>=8.3.2,<9",
     "zensical>=0.1.8",
+    "mypy>=2.5.0",
+    "pytest-cov>=7.1.0",
 ]
 lab = [
     "fastapi>=0.170.9",
     "httpx2>=2.18.4",
+    "pyjwt[crypto]>=2.10,<3",
     "uvicorn>=0.58.0",
 ]
 
@@ -34,3 +37,11 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.flake8-bugbear]
 extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.coverage.run]
+source = ["lab"]
+omit = ["lab/node_modules/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85

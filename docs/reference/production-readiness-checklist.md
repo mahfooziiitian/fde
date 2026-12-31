@@ -4,10 +4,10 @@ Use Pass, Fail or Unknown for each gate. Attach the environment, version, eviden
 
 | Gate | Owner | Evidence for release | Local lab |
 | --- | --- | --- | --- |
-| Identity | Identity team | Federated sign-in, revocation, tenant isolation | Public fixtures only |
-| Data | Data owner | Provenance, retention, reconciliation, restore rehearsal | Synthetic snapshot only |
+| Identity | Identity team | Federated sign-in, revocation, tenant isolation | Demo identities or signed tokens with a local reader map |
+| Data | Data owner | Provenance, retention, reconciliation, restore rehearsal | Synthetic snapshot and SQLite replay |
 | Workflow | Support lead | Approved citations, abstention and operator acceptance | Five example cases |
-| Operations | Service owner | Workflow probe, alert delivery, on-call escalation | Manual drill |
+| Operations | Service owner | Workflow probe, alert delivery, on-call escalation | CI outage drill and local counters |
 | Release | Platform team | Reproducible build, staged rollout and timed rollback | Local container |
 | Governance | Designated reviewer | Approved use, data handling and exception record | No customer approval |
 | Economics | Sponsor | Budget, measured benefit and stop threshold | Illustrative figures |

@@ -19,7 +19,7 @@ PY
 
 Expect three north rows and one south row. One duplicate and one superseded version explain the difference from six. North 103 has a null account after the join. Keep it for investigation and exclude it from suggestions.
 
-Run `make test` to replay the feed backwards. In a scratch test insert two different topics at the same version. The first wins today. Design a quarantine table for conflicts, then prove the rejected payload cannot silently overwrite the original. Use a transaction to commit accepted rows and their checkpoint together.
+Run `make test` to replay the feed backwards. In a scratch test insert two different topics at the same version. The first accepted value remains current. Inspect the quarantine table for a conflict and prove that replaying it does not add another rejected row. Use a transaction to commit accepted rows and their checkpoint together.
 
 Compare `EXPLAIN QUERY PLAN SELECT * FROM tickets WHERE tenant='north' AND ticket=101` with a query filtering only by topic. Record the index selected and explain why four rows cannot establish a speedup.
 

@@ -13,6 +13,6 @@ services:
     environment:
       LAB_OUTAGE: ${LAB_OUTAGE:-0}
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/', timeout=2)"]
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/ready', timeout=2)"]
       interval: 5s
       retries: 3

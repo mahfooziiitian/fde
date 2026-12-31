@@ -1,68 +1,31 @@
-# Forward Deployed Professional program
+# FDE self-study curriculum
 
-## Purpose
+This repository offers self-directed practice. It does not enroll readers in
+an external program, provide live instruction or award credentials. External
+course schedules, certification titles and verification services are outside
+the scope of this guide.
 
-The program teaches customer delivery and technical implementation together.
-Learners practice the work from the first customer conversation through
-production and adoption, then lead a second engagement independently as a
-capstone.
+## Two engagements
 
-It is for software engineers, product managers, founders, and experienced
-professionals in client-facing technical roles. FDE is a familiar title, but
-related work is also found in solutions architecture, solutions engineering,
-applied AI engineering, consulting, technical pre-sales, and technical
-account management.
+1. Start with the [support desk](../tutorials/end-to-end-customer-engagement.md).
+   Work through a customer problem with a peer. Save the discovery brief,
+   regression tests, recovery log and a decision on the pilot.
+2. Lead the [manufacturing engagement](../tutorials/build-ai-evaluation-harness.md).
+   Change the data assumptions, measure retrieval mistakes and defend a
+   release decision. Keep a private handoff pack for review.
 
-## Built around customer work
-
-Many technical programs teach a stack without teaching how to find and deliver
-the right customer outcome. This program pairs discovery, scoping, technical
-sign-off, building, evaluation, production, adoption, and handoff.
-Customer work starts in the first weekend, before the curriculum goes deep on
-the technology.
-
-All hands-on work uses Claude. For each concept, learners first study the
-underlying design, then apply it using Claude, then map it to other stacks.
-This keeps the course's implementation consistent while developing
-transferable architecture skills.
-
-## Engagement model
-
-### Guided client engagement
-
-Learners work through one engagement from first call to production. They
-practice discovery with stakeholders who have different needs, define success
-measures, scope work with the account team, build and evaluate the solution,
-then prepare the adoption plan, executive readout, and field report.
-
-### Independent capstone
-
-Learners run a second engagement independently. The outcome is a handoff pack
-and a public open-source GitHub project that can demonstrate the work in
-interviews. Use synthetic data or obtain explicit permission for any client
-data, code, or intellectual property before publishing.
-
-## Delivery format
-
-| Component | Included |
-| --- | ---: |
-| Live sessions | 12 |
-| Office hours | 7 |
-| Build labs | 5 |
-| Self-study modules | 40 |
-| Demo Day | 1 |
-| Claude certification preparation tracks | 2 |
-
-Live sessions teach and review the work; build labs apply it; office hours
-provide focused support; self-study modules prepare and deepen practice. The
-exact calendar and session allocation follow the cohort schedule.
+The examples run locally without a model. The Claude exercises in the
+[roadmap](../tutorials/fde-ai-architect-agent-roadmap.md) are optional extensions.
+Use the [rubric](fde-assessment-rubric.md) to identify work to repeat.
+Publish only material you own or have permission to share. The repository
+license reserves rights to the included code and documentation.
 
 ## Role coverage
 
-| Role | Work to demonstrate | Program evidence |
+| Role | Work to demonstrate | Example evidence |
 | --- | --- | --- |
 | Forward-deployed engineer | Work inside a customer team from discovery through production. | First engagement plus an independently led capstone. |
-| Solutions architect | Choose a design and defend it to a customer's technical team. | Architecture decisions, deployment decision, and Architect: Foundations preparation. |
+| Solutions architect | Choose a design and defend it to a customer's technical team. | Architecture decisions, deployment tradeoffs and a rollback plan. |
 | Solutions engineer / technical pre-sales | Qualify a use case and earn technical sign-off. | Pilot plan, technical win, scope, and ROI assumptions. |
 | Applied AI engineer | Build agents, retrieval, integrations, and evaluations on real workflows. | Claude API, tools, MCP, RAG, agent loop, and evaluation artifacts. |
 | AI consultant / delivery lead | Scope work, manage stakeholders, and drive adoption. | Discovery, statement of work, rollout, change management, and executive readout. |
@@ -109,30 +72,3 @@ overlapping work, not a promise of placement into a specific role.
   procedures.
 - Give an executive readout and write a field report that informs the product
   team.
-
-## Claude certification preparation
-
-The program prepares learners for two Claude certifications:
-
-- **Developer: Foundations**
-- **Architect: Foundations**
-
-The Claude Certification Lab includes 8 timed mock exams, 470+ practice
-questions, 290+ flashcards, and 24 interactive labs. Certification preparation
-supports exam readiness; passing is not guaranteed.
-
-## What is included
-
-- A handoff pack and an open-source GitHub capstone project for interview
-  discussions
-- Scored practice for discovery, scoping, and executive readouts
-- Course-portal access with additional reading and optional deep dives
-- A Forward Deployed Professional certificate from theCRUX, with online
-  employer verification
-
-The program does not promise a job or a particular title. Learners leave with
-demonstrable work and practice relevant to interviews for forward-deployed
-roles.
-
-For the sequence of learning outcomes and engagement checkpoints, see the
-[customer-engagement roadmap](../tutorials/fde-ai-architect-agent-roadmap.md).
