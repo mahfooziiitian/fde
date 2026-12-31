@@ -7,6 +7,8 @@ and tradeoffs without focusing on a step-by-step task.
   explains the role, customer responsibilities, and career tradeoffs.
 - [Principles of forward deployed engineering](fde-principles.md)
   summarizes ten working principles and how they trade off.
+- [The FDE engagement lifecycle](fde-engagement-lifecycle.md)
+  walks through six phases from discovery to handoff.
 - [AI engineering frontier](ai-engineering-frontier.md) maps current agent
   engineering topics to focused learning material.
 - [Agent teams and bounded improvement](agent-teams-and-recursive-improvement.md)

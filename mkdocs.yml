@@ -114,6 +114,7 @@ nav:
   - Explanation:
       - Overview: explanation/index.md
       - Principles of forward deployed engineering: explanation/fde-principles.md
+      - The FDE engagement lifecycle: explanation/fde-engagement-lifecycle.md
       - Support desk architecture: explanation/support-desk-architecture.md
       - Enterprise integration patterns: explanation/enterprise-architecture-patterns.md
       - How industry workflows change the design: explanation/industry-domain-knowledge.md
