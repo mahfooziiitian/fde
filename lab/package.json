@@ -22,7 +22,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^4.1.12",
-    "esbuild": "^0.25",
+    "esbuild": "^0.28",
     "jsdom": "^27.4.0",
     "typescript": "^5",
     "vitest": "^4.1.12"
