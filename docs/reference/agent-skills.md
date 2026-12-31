@@ -16,3 +16,5 @@ same workflow can be used by GitHub Copilot and Codex.
 Invoke a skill by name when its workflow fits the task. Skills provide
 repeatable guidance; they do not replace the repository's existing engineering
 standards or the user's explicit instructions.
+
+To improve these skills, see [Enhance the FDE agent skills](../how-to-guides/enhance-fde-skills.md).

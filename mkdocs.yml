@@ -86,6 +86,7 @@ nav:
       - Move a prototype to production: how-to-guides/move-a-prototype-to-production.md
       - Troubleshoot a live issue: how-to-guides/troubleshoot-a-live-customer-issue.md
       - Enable customer teams: how-to-guides/enable-customer-teams.md
+      - Enhance the FDE agent skills: how-to-guides/enhance-fde-skills.md
   - Reference:
       - Overview: reference/index.md
       - API contracts: reference/api-contracts.md

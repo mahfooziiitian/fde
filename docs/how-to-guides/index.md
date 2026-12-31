@@ -8,6 +8,7 @@ assume the reader has basic familiarity with the subject.
 - [Move a prototype to production](move-a-prototype-to-production.md)
 - [Troubleshoot a live customer issue](troubleshoot-a-live-customer-issue.md)
 - [Enable a customer team to own the solution](enable-customer-teams.md)
+- [Enhance the FDE agent skills](enhance-fde-skills.md)
 
 ## Support desk lab
 
