@@ -1,4 +1,4 @@
-FROM node:24.19-slim AS ui
+FROM node:26.15-slim AS ui
 WORKDIR /ui
 COPY lab/package*.json ./
 RUN npm ci
