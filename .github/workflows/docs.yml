@@ -15,7 +15,7 @@ jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: lycheeverse/lychee-action@v2
         with:
           args: --no-progress --exclude '^https?://(localhost|127[.]0[.]0[.]1)(:|/|$)' --max-retries 2 --accept 200,403,429 'docs/**/*.md' README.md
@@ -23,7 +23,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
       - run: make docs-build
       - uses: actions/upload-pages-artifact@v5
