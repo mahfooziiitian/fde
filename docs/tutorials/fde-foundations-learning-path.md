@@ -134,6 +134,8 @@ whether the added complexity is justified.
 against agreed acceptance criteria. Move on when you can explain what the
 evaluation does and does not prove.
 
+**In this repository:** Compare against the labelled cases in `evaluations/` and run them with the [evaluation harness tutorial](build-ai-evaluation-harness.md).
+
 ## Step 2: How LLMs work
 
 **Outcome:** Describe tokens, context windows, transformer-based next-token
@@ -152,6 +154,8 @@ constraints. Inspect how context length and ambiguity affect results.
 
 **Evidence:** A short analysis of token use, observed failures, and cases where
 the system should abstain or request clarification.
+
+**In this repository:** Use [local inference and open models](local-inference-and-open-models.md) to inspect tokens, context length and sampling on a model you control.
 
 ## Step 3: Choosing the right model for the customer
 
@@ -173,6 +177,8 @@ availability, pricing, and data-handling terms for the chosen environment.
 cost, limitations, and a fallback. Agree with the customer on the minimum
 acceptable result before selecting the model.
 
+**In this repository:** Follow [local inference and open models](local-inference-and-open-models.md) for a local option, and record the choice in the decision-record format from the [architecture review checklist](../reference/architecture-review-checklist.md).
+
 ## Step 4: Prompt engineering and context engineering
 
 **Outcome:** Design clear task instructions, input boundaries, output schemas,
@@ -192,6 +198,8 @@ instruction-like text inside retrieved data.
 **Evidence:** Versioned prompts, an evaluation comparison, and examples
 showing where the system asks for clarification or declines an unsupported
 answer.
+
+**In this repository:** Version prompts beside the cases in `evaluations/` and compare revisions with the [evaluation harness tutorial](build-ai-evaluation-harness.md).
 
 ## Step 5: RAG on customer data
 
@@ -223,6 +231,8 @@ the caller can access every retrieved document.
 grounded answer with citations, and tests for missing, stale, and
 unauthorized data. Review retrieval quality separately from answer quality.
 
+**In this repository:** Build it with [Build a RAG pipeline](build-rag-pipeline.md) and [Scoped vector retrieval](scoped-vector-retrieval.md). The baseline lives in `examples/rag/` and its cases in `evaluations/rag-cases.json`.
+
 ## Step 6: AI agents and tool integration
 
 **Outcome:** Understand the model/tool loop, tool schemas, validation,
@@ -250,6 +260,8 @@ timeouts, and a short decision record explaining the selected architecture.
 Continue with [Claude Agent SDK and Deep Agents](claude-agent-sdk-and-deep-agents.md)
 and [LangGraph and enterprise context](langgraph-enterprise-context.md).
 
+**In this repository:** A minimal read-only tool server and client are in `examples/mcp-server/`. The support desk in `lab/` is a worked example of scoped, authorized lookups.
+
 ## Step 7: Agentic engineering and building fast with coding agents
 
 **Outcome:** Use coding agents to accelerate bounded engineering tasks while
@@ -268,6 +280,8 @@ secrets or unrestricted access to customer data.
 **Evidence:** The issue, reviewed change, test results, and a brief note
 explaining what was accepted, changed, or rejected. Require human review before
 merging or deploying agent-produced changes.
+
+**In this repository:** Use the portable skills in `.agents/skills/` (see [Agent skills](../reference/agent-skills.md)) and the repository's own gate, `make ci`, as the test a coding agent's diff must pass.
 
 ## Step 8: Evaluation and observability: proving value to the customer
 
@@ -289,6 +303,8 @@ Add sanitized traces to investigate at least one failure.
 analysis, and an executive-readable explanation of value and remaining risks.
 See [responsible agent engineering](../how-to-guides/responsible-agent-engineering.md).
 
+**In this repository:** Run the offline benchmark described in [Build an AI evaluation harness](build-ai-evaluation-harness.md), then use [Investigate production regressions](../how-to-guides/investigate-production-regressions.md) to practice reading a regression.
+
 ## Step 9: AI safety, security, and trust
 
 **Outcome:** Identify direct and indirect prompt injection, excessive tool
@@ -308,6 +324,8 @@ approval. Document data retention and escalation paths.
 **Evidence:** A threat model, authorization tests, a risk register, and a
 customer review of remaining limitations. Do not expose real users or
 consequential actions until the agreed controls pass.
+
+**In this repository:** Use the [architecture review checklist](../reference/architecture-review-checklist.md), the [compliance guide](../explanation/compliance-and-data-privacy.md) and the lab's denied-lookup and outage tests in `tests/`.
 
 ## Step 10: Latency and cost in production
 
@@ -334,6 +352,8 @@ changing the evaluation set.
 breakdown, and a quality-versus-cost comparison. Validate prices and quotas
 for the actual provider and region.
 
+**In this repository:** Pair this with [Production observability and SRE](production-observability-and-sre.md); the lab exposes `/metrics` and `/ready` so you can measure a real service.
+
 ## Step 11: Fine-tuning and customizing models
 
 **Outcome:** Compare prompt/context changes, retrieval, and model customization.
@@ -355,6 +375,8 @@ provider and model; do not assume Claude supports a particular tuning method.
 **Evidence:** A decision record showing why to customize or not, the proposed
 experiment, and how to detect regressions.
 
+**In this repository:** Use the [FDE principles](../explanation/fde-principles.md) (measure, do not assume) as the gate: customize only after the evaluation harness shows a repeatable failure that prompts and retrieval do not fix.
+
 ## Step 12: AI system design and infrastructure
 
 **Outcome:** Design an end-to-end system with identity, network boundaries,
@@ -375,6 +397,8 @@ and rollback.
 **Evidence:** A reviewed architecture, threat model, deployment plan, and
 runbook. Use [AgentCore Runtime](agentcore-runtime.md) as an optional cloud
 deployment comparison, not a requirement for every customer.
+
+**In this repository:** See [Deploy a production agent](deploy-production-agent.md), the [support desk architecture](../explanation/support-desk-architecture.md) and the templates in `infrastructure/`.
 
 ## Step 13: Customer use case: real-time voice AI agent
 
@@ -418,6 +442,22 @@ assume a model offers native real-time audio. Handle interruptions, failed
 transcription, tool timeouts, silence, and handoff to a human. Obtain
 appropriate consent and use synthetic recordings for development.
 
+**In this repository:** there is no voice lab. Reuse the support desk's escalation and outage behaviour from [Release and roll back the lab](../how-to-guides/operate-the-lab.md) as the human-handoff pattern.
+
+**Latency budget template:** fill in measured values; the figures below are
+placeholders to replace, not benchmarks.
+
+| Stage | Budget (ms) | Measured p50 / p95 |
+| --- | ---: | --- |
+| Endpointing (caller stops speaking to transcript final) | _set_ | |
+| Language model time to first token | _set_ | |
+| Tool call, if any | _set_ | |
+| Text-to-speech time to first audio | _set_ | |
+| **Voice-to-voice total** | _set_ | |
+
+Agree the total with the support manager before building, and test it on the
+slowest realistic path, not only the average.
+
 **Evidence:** A diagram and runnable or simulated flow, a test set covering
 accent/noise and interruption cases, end-to-end latency measurements, a
 privacy and consent plan, and a pilot recommendation. Compare task completion,
@@ -443,3 +483,5 @@ about ambiguous stakeholder requests and when not to use an agent.
 **Evidence:** A public project using cleared or synthetic material, a handoff
 pack, a five-minute demo, and peer feedback on both technical reasoning and
 customer communication. See the [skills and portfolio reference](../reference/fde-ai-architect-skills.md).
+
+**In this repository:** Score yourself with the [interview practice rubric](../reference/fde-interview-rubric.md), the [competency matrix](../reference/fde-competency-matrix.md) and the [engagement lifecycle](../explanation/fde-engagement-lifecycle.md).
