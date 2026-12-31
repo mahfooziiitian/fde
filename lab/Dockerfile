@@ -1,12 +1,12 @@
-FROM node:22-slim AS ui
+FROM node:22.12-slim AS ui
 WORKDIR /ui
 COPY lab/package*.json ./
 RUN npm ci
 COPY lab/app.tsx ./
 RUN npm run build
 
-FROM python:3.11-slim
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+FROM python:3.11.14-slim
+COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --only-group lab

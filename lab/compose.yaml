@@ -5,6 +5,11 @@ services:
       dockerfile: lab/Dockerfile
     ports:
       - "127.0.0.1:18080:8000"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
     environment:
       LAB_OUTAGE: ${LAB_OUTAGE:-0}
     healthcheck:

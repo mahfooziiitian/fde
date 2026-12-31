@@ -68,6 +68,8 @@ shows the shape of a read-only tool; configure the model/provider and package
 versions according to the current Deep Agents documentation.
 
 ```python
+import os
+
 from deepagents import create_deep_agent
 
 
@@ -81,7 +83,8 @@ def read_runbook(service_name: str) -> dict:
 
 
 agent = create_deep_agent(
-    model="anthropic:claude-sonnet-5",
+    # Set to "<provider>:<model-id>" from the provider's current model list.
+    model=os.environ["AGENT_MODEL"],
     tools=[read_runbook],
     system_prompt=(
         "Use only the supplied read-only tools. Cite source identifiers, "

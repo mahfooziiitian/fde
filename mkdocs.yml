@@ -1,5 +1,7 @@
 site_name: Forward Deployed Engineer
 site_description: Learning roadmaps, agent skills, and practical guides for forward deployed engineers.
+site_url: https://mahfooziiitian.github.io/fde/
+edit_uri: edit/master/docs/
 repo_url: https://github.com/mahfooziiitian/fde
 repo_name: mahfooziiitian/fde
 docs_dir: docs

@@ -13,9 +13,10 @@ def lookup(identity, ticket):
     return client.get(f"/tickets/{ticket}", headers={"Authorization": f"Bearer {identity}"})
 
 
-@pytest.mark.parametrize("identity,ticket,citation", [
-    ("north-demo", 101, "N-7"), ("south-demo", 101, "S-2"), ("north-demo", 102, None)
-])
+@pytest.mark.parametrize(
+    "identity,ticket,citation",
+    [("north-demo", 101, "N-7"), ("south-demo", 101, "S-2"), ("north-demo", 102, None)],
+)
 def test_guidance(identity, ticket, citation):
     result = lookup(identity, ticket).json()
     assert result["citation"] == citation

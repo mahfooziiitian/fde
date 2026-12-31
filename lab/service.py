@@ -1,14 +1,14 @@
 """Local, synthetic support desk. All identities are public fixtures."""
+
 import csv
 import logging
 import os
 import sqlite3
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBearer
-from fastapi import Depends
 
 ROOT = Path(__file__).parent
 TENANTS = {"north-demo": "north", "south-demo": "south"}
@@ -20,12 +20,15 @@ log = logging.getLogger("uvicorn.error")
 def ingest(db, rows):
     with db:
         for row in rows:
-            db.execute("""
+            db.execute(
+                """
                 INSERT INTO tickets VALUES (:tenant,:ticket,:account,lower(trim(:topic)),:version)
                 ON CONFLICT(tenant,ticket) DO UPDATE SET
                 account=excluded.account, topic=excluded.topic, version=excluded.version
                 WHERE excluded.version > tickets.version
-            """, row)
+            """,
+                row,
+            )
 
 
 def snapshot():
@@ -53,12 +56,15 @@ def suggest(ticket: int, auth=Depends(bearer)):
         raise HTTPException(401, "Unknown demo identity")
     db = snapshot()
     try:
-        row = db.execute("""
+        row = db.execute(
+            """
             SELECT t.topic, a.citation, a.draft FROM tickets t
             JOIN crm c USING (tenant, account)
             LEFT JOIN articles a USING (tenant, topic)
             WHERE t.tenant = ? AND t.ticket = ?
-        """, (tenant, ticket)).fetchone()
+        """,
+            (tenant, ticket),
+        ).fetchone()
     finally:
         db.close()
     if not row:
@@ -67,8 +73,12 @@ def suggest(ticket: int, auth=Depends(bearer)):
         log.warning("dependency=knowledge status=unavailable")
         raise HTTPException(503, "Knowledge offline. Use manual review.")
     topic, citation, draft = row
-    return {"topic": topic, "citation": citation, "draft": draft or "Manual review",
-            "review_required": True}
+    return {
+        "topic": topic,
+        "citation": citation,
+        "draft": draft or "Manual review",
+        "review_required": True,
+    }
 
 
 @app.get("/")

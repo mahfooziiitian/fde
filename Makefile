@@ -6,7 +6,7 @@ NPM ?= $(if $(shell command -v npm),npm,$(UV) tool run --from nodejs-wheel npm)
 COMPOSE ?= docker compose -f lab/compose.yaml
 LAB_RUN = $(UV) run --locked --group lab
 
-.PHONY: help install test check docs-serve docs-build
+.PHONY: help install test lint format check docs-serve docs-build
 .PHONY: lab-install lab-build lab-serve lab-up lab-down lab-logs lab-smoke
 
 help: ## List available commands
@@ -18,7 +18,15 @@ install: ## Sync Python dependencies from uv.lock
 test: ## Run API and data tests (PYTEST_ARGS="-q" for quiet output)
 	$(LAB_RUN) python -m pytest $(PYTEST_ARGS)
 
-check: test docs-build lab-build ## Run tests and build the docs and UI
+lint: ## Lint and check formatting
+	$(UV) run --locked ruff check .
+	$(UV) run --locked ruff format --check .
+
+format: ## Apply ruff fixes and formatting
+	$(UV) run --locked ruff check --fix .
+	$(UV) run --locked ruff format .
+
+check: lint test docs-build lab-build ## Lint, test, and build the docs and UI
 
 ## Documentation
 docs-serve: ## Preview the documentation with live reload
