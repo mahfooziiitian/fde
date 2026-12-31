@@ -5,6 +5,8 @@ and tradeoffs without focusing on a step-by-step task.
 
 - [What is a Forward Deployed Engineer?](forward-deployed-engineer-role.md)
   explains the role, customer responsibilities, and career tradeoffs.
+- [Principles of forward deployed engineering](fde-principles.md)
+  summarizes ten working principles and how they trade off.
 - [AI engineering frontier](ai-engineering-frontier.md) maps current agent
   engineering topics to focused learning material.
 - [Agent teams and bounded improvement](agent-teams-and-recursive-improvement.md)
