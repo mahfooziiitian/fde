@@ -5,7 +5,7 @@ RUN npm ci
 COPY lab/app.tsx ./
 RUN npm run build
 
-FROM python:3.11.14-slim
+FROM python:3.15.3-slim
 COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
