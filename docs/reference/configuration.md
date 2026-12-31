@@ -8,6 +8,7 @@ The HTTP interface is in the [API contracts](api-contracts.md).
 | DOCS_PORT | 8001 | Local docs preview |
 | LAB_PORT | 18080 | Native or Compose host port |
 | CI_PORT | 18081 | Isolated CI stack |
+| LAB_MODEL | Unset | Native desk only. An installed Ollama model on loopback port 11434 can confirm or defer a candidate. |
 | LAB_OUTAGE | 0 | Set to 1 to simulate missing knowledge |
 | LAB_DB | In memory | Native server path to a dedicated lab SQLite file |
 | LAB_IDENTITY_FILE | Unset | Native API path to a trusted JSON configuration |

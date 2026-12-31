@@ -44,3 +44,17 @@ them. Keep each page focused on one primary reader need.
 Report the selected category and path when the placement is non-obvious. Avoid
 moving unrelated pages or creating empty category folders. Preserve existing
 links or update them when moving a page.
+
+## Output for the [repository exercise](../../../docs/tutorials/index.md)
+
+Reader intent, category, path, links and validation.
+
+## Example
+
+**Prompt** — Where does a first guided lookup belong?
+
+Place it under tutorials and link the API contract as reference.
+
+## Done when
+
+- [ ] The page appears in navigation and its section index.

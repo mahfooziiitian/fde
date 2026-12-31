@@ -20,6 +20,9 @@ from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
+from lab.assistant import Assistance, Question, assist
+from lab.outcomes import Outcome, summarize
+
 ROOT = Path(__file__).parent
 TENANTS = {"north-demo": "north", "south-demo": "south"}
 app = FastAPI()
@@ -226,3 +229,42 @@ def home() -> FileResponse:
 @app.get("/app.js")
 def script() -> FileResponse:
     return FileResponse(ROOT / "dist/app.js", media_type="text/javascript")
+
+
+@app.post("/tickets/{ticket}/assist")
+def ask(question: Question, guidance: Annotated[Guidance, Depends(suggest)]) -> Assistance:
+    return assist(question.question, guidance.topic, guidance.citation, guidance.draft)
+
+
+# Synthetic practice only. One latest operator outcome per region and ticket.
+outcomes: dict[tuple[str, int], Outcome] = {}
+
+
+@app.put("/tickets/{ticket}/outcome")
+async def record_outcome(
+    ticket: int,
+    outcome: Outcome,
+    guidance: Annotated[Guidance, Depends(suggest)],
+    auth: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
+) -> Outcome:
+    if outcome.status == "completed" and guidance.citation is None:
+        raise HTTPException(422, "A completion needs cited guidance")
+    outcomes[resolve_tenant(auth.credentials), ticket] = outcome
+    return outcome
+
+
+@app.get("/pilot")
+def pilot(
+    auth: Annotated[HTTPAuthorizationCredentials, Depends(bearer)],
+) -> dict[str, float | int | None]:
+    tenant = resolve_tenant(auth.credentials)
+    with closing(snapshot(os.getenv("LAB_DB", ":memory:"))) as db:
+        eligible = db.execute(
+            """SELECT ticket FROM tickets JOIN crm USING(tenant,account)
+            WHERE tenant=?""",
+            (tenant,),
+        ).fetchall()
+    rows = [
+        value for (ticket,) in eligible if (value := outcomes.get((tenant, ticket))) is not None
+    ]
+    return summarize(len(eligible), rows)

@@ -8,13 +8,15 @@ from lab.service import snapshot
 
 
 def test_benchmark():
-    assert evaluation.handler({}, None)["passed"] == 7
+    assert evaluation.handler({}, None)["passed"] == len(evaluation.cases())
     assert evaluation.retrieve("B", "printer jam") == ("B-26", "Ask the revision B packaging team.")
 
 
 def test_model_can_only_defer(monkeypatch):
     monkeypatch.setattr(evaluation, "approve", lambda *_: False)
-    assert evaluation.evaluate("stub")["passed"] == 4
+    assert evaluation.evaluate("stub")["passed"] == sum(
+        c["expected"] is None for c in evaluation.cases()
+    )
 
 
 @pytest.mark.parametrize(

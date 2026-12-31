@@ -1,0 +1,37 @@
+[
+  {
+    "revision": "A",
+    "query": "printer jam",
+    "expected": "A-12"
+  },
+  {
+    "revision": "B",
+    "query": "label printer",
+    "expected": "B-26"
+  },
+  {
+    "revision": "A",
+    "query": "scanner error",
+    "expected": "A-33"
+  },
+  {
+    "revision": "B",
+    "query": "scanner error",
+    "expected": null
+  },
+  {
+    "revision": "C",
+    "query": "printer jam",
+    "expected": null
+  },
+  {
+    "revision": "A",
+    "query": "printer jam scanner error",
+    "expected": null
+  },
+  {
+    "revision": "A",
+    "query": "printer",
+    "expected": null
+  }
+]

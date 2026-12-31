@@ -9,3 +9,6 @@ The runnable integration is the support desk in [`lab/`](../../lab/):
 Tests are in [`tests/unit/test_connector.py`](../../tests/unit/test_connector.py).
 Follow the [enterprise integration tutorial](../../docs/tutorials/enterprise-system-integration.md)
 and the [API contracts](../../docs/reference/api-contracts.md).
+
+Run `make connector-demo` for a loopback HTTP rehearsal. Expect two pages,
+four current tickets and five accepted changes. The completed cursor skips a second run.

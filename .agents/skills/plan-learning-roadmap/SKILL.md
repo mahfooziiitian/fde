@@ -36,3 +36,17 @@ Present the roadmap as stages with:
 Keep scope proportional to the goal and time available. Separate essential
 skills from optional depth. Do not invent certifications, prerequisites, or
 resource links; label recommendations and assumptions clearly.
+
+## Output for the [repository exercise](../../../docs/reference/fde-competency-matrix.md)
+
+Prerequisites, stages, exercises, evidence and checkpoints.
+
+## Example
+
+**Prompt** — How can I practice recovery?
+
+Run the worker interruption drill, compare counts and present the incident timeline.
+
+## Done when
+
+- [ ] Each stage has a reproducible exercise and a review decision.

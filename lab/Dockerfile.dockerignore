@@ -8,3 +8,5 @@ lab/*
 !lab/service.py
 !lab/index.html
 !lab/events.csv
+!lab/assistant.py
+!lab/outcomes.py

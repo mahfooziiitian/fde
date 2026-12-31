@@ -22,3 +22,7 @@ assume the reader has basic familiarity with the subject.
 - [Troubleshoot the development environment](troubleshoot-development-environment.md)
 - [Investigate production regressions](investigate-production-regressions.md)
 - [Deploy the private evaluation job](deploy-evaluation.md)
+- [Deploy a private desk rehearsal](deploy-private-desk.md)
+- [Handle technical objections](handle-technical-objections.md)
+- [Turn a customer fix into a reusable component](productize-customer-solution.md)
+- [Recover customer trust after an incident](recover-customer-trust.md)

@@ -9,4 +9,7 @@ keep an unseen set for a final check.
 | --- | --- |
 | `rag-cases.json` | `examples/rag/rag.py` and `tests/unit/test_rag.py` |
 
-The manufacturing revision cases are in `lab/evaluation.py` (`make evaluate`).
+The manufacturing revision cases are in `evaluations/revision-cases.json` (`make evaluate`).
+
+The desk cases in `agent-cases.json` pair regional identities with expected drafts
+and citations. The integration tests also inject malformed model output and a timeout.

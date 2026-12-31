@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added scoped assistance, MCP, a synthetic outcome report and a private Fargate rehearsal.
+- Added paginated HTTP and pgvector exercises, skill checks and live recovery tests.
+
 - Restructured to unit, integration and e2e tests; added examples/, evaluations/, RAG and production-agent tutorials, split the desk contract into API, configuration and data-dictionary references.
 - Added a revision-aware benchmark and a private CloudFormation evaluation job.
 - Added browser and outage tests, coverage checks and local CI parity.

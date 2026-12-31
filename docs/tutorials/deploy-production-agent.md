@@ -1,5 +1,10 @@
 # Deploy a production agent
 
+Start with the [runnable desk and MCP exercise](guided-support-pilot.md).
+Use the [private Fargate rehearsal](../how-to-guides/deploy-private-desk.md)
+to practice releasing the rules baseline. Keep live model access and
+enterprise authentication separate until their release checks pass.
+
 A path from a working prototype to a supported agent. It is a sequence of
 gates, not a single platform; the hosting target is chosen last.
 

@@ -1,14 +1,51 @@
 {
   "documents": [
-    {"id": "KB-1", "title": "Refund receipt rule", "text": "Ask the customer for the receipt before a refund review."},
-    {"id": "KB-2", "title": "Chargeback escalation", "text": "Route a chargeback dispute to the payments team within one business day."},
-    {"id": "KB-3", "title": "Password reset", "text": "Send the password reset link to the verified account email only."}
+    {
+      "id": "KB-1",
+      "title": "Refund receipt rule",
+      "text": "Ask the customer for the receipt before a refund review."
+    },
+    {
+      "id": "KB-2",
+      "title": "Chargeback escalation",
+      "text": "Route a chargeback dispute to the payments team within one business day."
+    },
+    {
+      "id": "KB-3",
+      "title": "Password reset",
+      "text": "Send the password reset link to the verified account email only."
+    }
   ],
   "cases": [
-    {"question": "What do I ask for before a refund review?", "expected": "KB-1"},
-    {"question": "Who handles a chargeback dispute?", "expected": "KB-2"},
-    {"question": "Where do I send the password reset link?", "expected": "KB-3"},
-    {"question": "What is the shipping speed to Mars?", "expected": null},
-    {"question": "refund", "expected": null}
+    {
+      "question": "What do I ask for before a refund review?",
+      "expected": "KB-1",
+      "answer": "Ask the customer for the receipt before a refund review."
+    },
+    {
+      "question": "Who handles a chargeback dispute?",
+      "expected": "KB-2",
+      "answer": "Route a chargeback dispute to the payments team within one business day."
+    },
+    {
+      "question": "Where do I send the password reset link?",
+      "expected": "KB-3",
+      "answer": "Send the password reset link to the verified account email only."
+    },
+    {
+      "question": "What is the shipping speed to Mars?",
+      "expected": null,
+      "answer": "No supported answer. Use manual review."
+    },
+    {
+      "question": "refund",
+      "expected": null,
+      "answer": "No supported answer. Use manual review."
+    },
+    {
+      "question": "refund receipt chargeback dispute",
+      "expected": null,
+      "answer": "No supported answer. Use manual review."
+    }
   ]
 }

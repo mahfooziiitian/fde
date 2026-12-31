@@ -10,7 +10,14 @@ DATA = json.loads((ROOT / "evaluations/rag-cases.json").read_text())
 
 
 def test_all_cases_pass():
-    assert rag.evaluate() == {"passed": 5, "total": 5}
+    size = len(DATA["cases"])
+    assert size and rag.evaluate() == {"passed": size, "total": size}
+
+
+def test_wrong_text_fails_even_when_source_is_correct(monkeypatch):
+    original = rag.answer
+    monkeypatch.setattr(rag, "answer", lambda *args: {**original(*args), "answer": "wrong"})
+    assert rag.evaluate()["passed"] == 0
 
 
 def test_cites_and_abstains():

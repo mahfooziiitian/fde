@@ -33,3 +33,6 @@ first example from start to finish.
 - [Build an AI evaluation harness](build-ai-evaluation-harness.md)
 - [Build a RAG pipeline](build-rag-pipeline.md)
 - [Deploy a production agent](deploy-production-agent.md)
+- [Run a customer engagement simulation](customer-engagement-simulation.md)
+- [Run an assisted support pilot](guided-support-pilot.md)
+- [Test regional retrieval with pgvector](scoped-vector-retrieval.md)

@@ -51,6 +51,9 @@ nav:
   - Home: index.md
   - Tutorials:
       - Overview: tutorials/index.md
+      - Run a customer engagement simulation: tutorials/customer-engagement-simulation.md
+      - Run an assisted support pilot: tutorials/guided-support-pilot.md
+      - Test regional retrieval with pgvector: tutorials/scoped-vector-retrieval.md
       - Build an AI evaluation harness: tutorials/build-ai-evaluation-harness.md
       - Build a RAG pipeline: tutorials/build-rag-pipeline.md
       - Deploy a production agent: tutorials/deploy-production-agent.md
@@ -71,6 +74,10 @@ nav:
       - AgentCore Runtime: tutorials/agentcore-runtime.md
   - How-to guides:
       - Overview: how-to-guides/index.md
+      - Deploy a private desk rehearsal: how-to-guides/deploy-private-desk.md
+      - Handle technical objections: how-to-guides/handle-technical-objections.md
+      - Turn a customer fix into a reusable component: how-to-guides/productize-customer-solution.md
+      - Recover customer trust after an incident: how-to-guides/recover-customer-trust.md
       - Deploy the private evaluation job: how-to-guides/deploy-evaluation.md
       - Release and roll back the lab: how-to-guides/operate-the-lab.md
       - Troubleshoot the development environment: how-to-guides/troubleshoot-development-environment.md
@@ -89,6 +96,9 @@ nav:
       - Enhance the FDE agent skills: how-to-guides/enhance-fde-skills.md
   - Reference:
       - Overview: reference/index.md
+      - Architecture review checklist: reference/architecture-review-checklist.md
+      - Customer environment checklist: reference/customer-readiness-checklist.md
+      - FDE interview practice rubric: reference/fde-interview-rubric.md
       - API contracts: reference/api-contracts.md
       - Configuration: reference/configuration.md
       - Data dictionary: reference/data-dictionary.md
@@ -103,6 +113,7 @@ nav:
       - FDE vs related roles: reference/fde-vs-related-roles.md
   - Explanation:
       - Overview: explanation/index.md
+      - Principles of forward deployed engineering: explanation/fde-principles.md
       - Support desk architecture: explanation/support-desk-architecture.md
       - Enterprise integration patterns: explanation/enterprise-architecture-patterns.md
       - How industry workflows change the design: explanation/industry-domain-knowledge.md
@@ -111,4 +122,3 @@ nav:
       - Compliance and data privacy: explanation/compliance-and-data-privacy.md
       - AI engineering frontier: explanation/ai-engineering-frontier.md
       - Agent teams and improvement: explanation/agent-teams-and-recursive-improvement.md
-      - Principles of forward deployed engineering: explanation/fde-principles.md

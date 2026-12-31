@@ -20,3 +20,14 @@ test("regional guidance and manual review", async ({ page }) => {
 	await submit.click();
 	await expect(result).toContainText("Service unavailable");
 });
+
+test("a free-text request stays inside the ticket scope", async ({ page }) => {
+	await page.goto(process.env.LAB_URL || "http://127.0.0.1:18080");
+	const input = page.getByLabel("Question (optional)");
+	await input.fill("How do I request a refund?");
+	await input.press("Enter");
+	await expect(page.getByRole("status")).toContainText("N-7");
+	await input.fill("Where is my package?");
+	await input.press("Enter");
+	await expect(page.getByRole("status")).toContainText("Manual review");
+});

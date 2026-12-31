@@ -8,7 +8,7 @@ operator decisions manual.
 ## Run a baseline
 
 Run `make evaluate` from the repository root. Inspect the seven cases in
-`lab/evaluation.py`. Record the revision, query, expected ID, returned ID
+`evaluations/revision-cases.json`. Record the revision, query, expected ID, returned ID
 and total duration. An exact citation or a correct deferral counts as a pass.
 
 | Scenario | Expected |

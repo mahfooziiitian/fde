@@ -30,3 +30,17 @@ production-ready software.
   a POC.
 - Do not claim production readiness, scalability, or security without evidence.
 - Do not broaden the experiment into a production rewrite unless requested.
+
+## Output for the [repository exercise](../../../docs/tutorials/end-to-end-customer-engagement.md)
+
+Hypothesis, fixtures, test, results, limitations and disposition.
+
+## Example
+
+**Prompt** — Can one lookup serve two regions?
+
+Replay ticket 101 for both regions. Require N-7 and S-2 respectively.
+
+## Done when
+
+- [ ] The evidence supports an explicit next decision.

@@ -35,3 +35,17 @@ Provide a concise discovery brief with:
 Do not present assumptions as customer-confirmed facts. Do not start
 implementation unless requested. Avoid collecting secrets or unnecessary
 personal or customer data.
+
+## Output for the [repository exercise](../../../docs/how-to-guides/run-customer-discovery-workshop.md)
+
+Users, workflow, baseline, risks and decision owner.
+
+## Example
+
+**Prompt** — Our team wants an agent. What should we measure?
+
+Observe a refund lookup and measure total review time and reopens.
+
+## Done when
+
+- [ ] A user confirms the bottleneck and a measurable target.

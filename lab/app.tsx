@@ -15,14 +15,22 @@ export function Desk() {
 					wait(true);
 					show("Looking up ticket…");
 					try {
-						const response = await fetch(`/tickets/${data.get("ticket")}`, {
+						const question = String(data.get("question") ?? "").trim();
+						const path = `/tickets/${data.get("ticket")}`;
+						const response = await fetch(question ? `${path}/assist` : path, {
+							...(question
+								? { method: "POST", body: JSON.stringify({ question }) }
+								: {}),
 							signal: AbortSignal.timeout(10000),
-							headers: { Authorization: `Bearer ${data.get("identity")}` },
+							headers: {
+								...(question ? { "Content-Type": "application/json" } : {}),
+								Authorization: `Bearer ${data.get("identity")}`,
+							},
 						});
 						const body = await response.json();
 						show(
 							response.ok
-								? `${body.citation ?? "No match"} · ${body.draft}`
+								? `${body.citation ?? "No match"} · ${body.draft}${body.route ? ` · ${body.route}` : ""}`
 								: typeof body.detail === "string"
 									? body.detail
 									: "Check the ticket number.",
@@ -49,6 +57,14 @@ export function Desk() {
 					<label>
 						Ticket number
 						<input name="ticket" required pattern="[0-9]+" defaultValue="101" />
+					</label>
+					<label>
+						Question (optional)
+						<input
+							name="question"
+							maxLength={500}
+							placeholder="How do I request a refund?"
+						/>
 					</label>
 					<button type="submit">Look up guidance</button>
 				</fieldset>

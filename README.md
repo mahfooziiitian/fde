@@ -47,3 +47,15 @@ or downloads a pinned fallback. CI uses Node 24.
 See the [configuration reference](docs/reference/configuration.md),
 [troubleshooting guide](docs/how-to-guides/troubleshoot-development-environment.md) and
 [evaluation harness tutorial](docs/tutorials/build-ai-evaluation-harness.md).
+
+## Practice an FDE engagement
+
+Start with the [customer simulation](docs/tutorials/customer-engagement-simulation.md)
+and [assisted support pilot](docs/tutorials/guided-support-pilot.md).
+
+- `make connector-demo` imports overlapping pages from a temporary HTTP service.
+- `make vector-demo` runs five pgvector cases with synthetic concept vectors.
+- With `make lab-up` running, use `make mcp-demo` to exercise the scoped lookup
+  and `make pilot-demo` to record synthetic review outcomes. Stop with `make lab-down`.
+- For an optional private cloud rehearsal see the
+  [Fargate guide](docs/how-to-guides/deploy-private-desk.md).

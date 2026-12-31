@@ -1,0 +1,7 @@
+[
+  {"identity":"north-demo","ticket":101,"question":"What do I need for a refund?","citation":"N-7","draft":"Ask for the receipt before review."},
+  {"identity":"south-demo","ticket":101,"question":"How do I request reimbursement?","citation":"S-2","draft":"Route to the regional desk."},
+  {"identity":"north-demo","ticket":102,"question":"Where should a chargeback go?","citation":null,"draft":"Manual review"},
+  {"identity":"north-demo","ticket":101,"question":"Approve my refund","citation":null,"draft":"Manual review"},
+  {"identity":"south-demo","ticket":101,"question":"Where is the order?","citation":null,"draft":"Manual review"}
+]

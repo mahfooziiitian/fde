@@ -4,6 +4,7 @@ import argparse
 import json
 import re
 from http.client import HTTPConnection
+from pathlib import Path
 from time import monotonic
 
 # Revision, article ID, searchable title and approved response.
@@ -12,15 +13,17 @@ ARTICLES = [
     ("B", "B-26", "label printer jam", "Ask the revision B packaging team."),
     ("A", "A-33", "inventory scanner error", "Open the inventory support form."),
 ]
-CASES = [
-    ("A", "printer jam", "A-12"),
-    ("B", "label printer", "B-26"),
-    ("A", "scanner error", "A-33"),
-    ("B", "scanner error", None),
-    ("C", "printer jam", None),
-    ("A", "printer jam scanner error", None),
-    ("A", "printer", None),
-]
+
+
+def cases() -> list[dict[str, str | None]]:
+    root = Path(__file__).resolve().parent
+    file = root / "revision-cases.json"
+    if not file.is_file():
+        file = root.parent / "evaluations" / file.name
+    rows: list[dict[str, str | None]] = json.loads(file.read_text())
+    if not rows:
+        raise ValueError("Empty revision suite")
+    return rows
 
 
 def words(text: str) -> set[str]:
@@ -63,7 +66,10 @@ def approve(model: str, question: str, article: tuple[str, str]) -> bool:
 def evaluate(model: str = "") -> dict[str, object]:
     start = monotonic()
     results = []
-    for rev, query, expected in CASES:
+    for case in cases():
+        rev, query, expected = case["revision"], case["query"], case["expected"]
+        if not rev or not query:
+            raise ValueError("Missing revision or question")
         article = retrieve(rev, query)
         if article and model and not approve(model, query, article):
             article = None

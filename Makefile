@@ -31,12 +31,12 @@ test: ## Run API and data tests (PYTEST_ARGS="-q" for quiet output)
 	$(LAB_RUN) python -m pytest --cov --cov-fail-under=85 --cov-report=term-missing $(PYTEST_ARGS)
 
 test-e2e: ## Run HTTP end-to-end tests against a running desk (uses LAB_PORT)
-	E2E_URL=$(LAB_URL) $(LAB_RUN) python -m pytest tests/e2e --no-cov $(PYTEST_ARGS)
+	E2E_URL=$(or $(E2E_URL),$(LAB_URL)) $(LAB_RUN) python -m pytest tests/e2e --no-cov $(PYTEST_ARGS)
 
 lint: lab/node_modules/.fde-installed ## Lint and check formatting
 	$(UV) run --locked ruff check .
 	$(UV) run --locked ruff format --check .
-	$(LAB_RUN) mypy --strict lab/service.py lab/evaluation.py lab/worker.py lab/connector.py
+	$(LAB_RUN) mypy --strict lab/*.py examples/*/*.py
 	$(NPM) --prefix lab run lint
 
 format: lab/node_modules/.fde-installed ## Apply Python and frontend formatting
@@ -47,16 +47,16 @@ format: lab/node_modules/.fde-installed ## Apply Python and frontend formatting
 check: lint test lab-test docs-build lab-build ## Lint, test, and build the docs and UI
 
 .NOTPARALLEL: ci check
-ci: check ## Run checks plus isolated Docker, browser and recovery tests
-	$(UV) tool run --from cfn-lint==1.64.0 cfn-lint infrastructure/evaluation.yaml
+ci: check connector-demo vector-demo ## Run checks plus isolated Docker, browser and recovery tests
+	$(UV) tool run --from cfn-lint==1.64.0 cfn-lint infrastructure/*.yaml
 	$(NPM) --prefix lab run chromium
 	@export COMPOSE_PROJECT_NAME=fde-ci-$$$$ LAB_PORT=$(CI_PORT) LAB_OUTAGE=0; \
 	trap '$(COMPOSE) down' EXIT; \
-	$(MAKE) LAB_PORT=$(CI_PORT) lab-up lab-smoke; \
+	$(MAKE) LAB_PORT=$(CI_PORT) E2E_URL=http://127.0.0.1:$(CI_PORT) lab-up lab-smoke test-e2e mcp-demo pilot-demo; \
 	LAB_URL=http://127.0.0.1:$(CI_PORT) $(NPM) --prefix lab run browser; \
 	$(MAKE) LAB_PORT=$(CI_PORT) lab-outage; \
 	test "$$(curl -sS -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer north-demo' http://127.0.0.1:$(CI_PORT)/tickets/101)" = 503; \
-	$(MAKE) LAB_PORT=$(CI_PORT) lab-up lab-smoke
+	$(MAKE) LAB_PORT=$(CI_PORT) E2E_URL=http://127.0.0.1:$(CI_PORT) lab-up lab-smoke test-e2e
 
 clean: ## Remove build output and caches
 	rm -rf site lab/dist .pytest_cache .ruff_cache .mypy_cache .coverage htmlcov lab/coverage lab/test-results
@@ -111,3 +111,17 @@ lab-outage: ## Restart the desk with the knowledge outage drill enabled
 ## Evaluation
 evaluate: ## Run the offline manufacturing benchmark
 	$(UV) run --locked python -m lab.evaluation
+
+.PHONY: mcp-demo pilot-demo
+mcp-demo: ## Verify the read-only MCP tool against a running desk
+	$(LAB_RUN) python examples/mcp-server/client.py
+
+pilot-demo: ## Record synthetic review outcomes on the running desk
+	$(LAB_RUN) python examples/customer-analytics/pilot.py
+
+.PHONY: vector-demo connector-demo
+vector-demo: ## Test scoped vector retrieval in an isolated PostgreSQL container
+	bash examples/semantic-retrieval/run.sh
+
+connector-demo: ## Import overlapping synthetic helpdesk pages over loopback
+	PYTHONPATH=. $(LAB_RUN) python examples/enterprise-integration/import_feed.py

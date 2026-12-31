@@ -41,8 +41,11 @@ def answer(question: str, documents: list[dict[str, str]]) -> dict[str, str | No
 
 def evaluate() -> dict[str, int]:
     data = json.loads(DATA.read_text())
+    if not data["cases"]:
+        raise ValueError("Empty retrieval suite")
     passed = sum(
-        answer(case["question"], data["documents"])["citation"] == case["expected"]
+        answer(case["question"], data["documents"])
+        == {"citation": case["expected"], "answer": case["answer"]}
         for case in data["cases"]
     )
     return {"passed": passed, "total": len(data["cases"])}

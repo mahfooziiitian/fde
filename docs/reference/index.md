@@ -18,3 +18,6 @@ interfaces, options, and project resources.
 - [API contracts](api-contracts.md)
 - [Configuration](configuration.md)
 - [Data dictionary](data-dictionary.md)
+- [Architecture review checklist](architecture-review-checklist.md)
+- [Customer environment checklist](customer-readiness-checklist.md)
+- [FDE interview practice rubric](fde-interview-rubric.md)

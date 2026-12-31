@@ -6,11 +6,10 @@ authorized AWS sandbox with an existing private, versioned S3 bucket in the
 same region. Deployment, logs, alarms and storage may incur charges.
 
 1. Run `make evaluate` and `uvx cfn-lint==1.64.0 infrastructure/evaluation.yaml`.
-2. Set BUCKET to the approved bucket name. Package only the standalone
-   module. Record the returned version for rollback.
+2. Set BUCKET to the approved bucket name. Package the standalone module and its labeled cases. Record the returned version for rollback.
 
 ```bash
-uv run --locked python -c 'from zipfile import ZipFile; ZipFile("evaluation.zip", "w").write("lab/evaluation.py", "evaluation.py")'
+uv run --locked python -m zipfile -c evaluation.zip lab/evaluation.py evaluations/revision-cases.json
 VERSION=$(aws s3api put-object --bucket "$BUCKET" --key fde/evaluation.zip \
   --body evaluation.zip --query VersionId --output text)
 ```

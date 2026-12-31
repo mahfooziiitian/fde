@@ -6,16 +6,10 @@ in [Agent skills](../reference/agent-skills.md).
 
 ## 1. Fill gaps in the FDE lifecycle
 
-Add a skill only when a documented workflow has no matching skill. Candidates
-and the page each one would build on:
-
-| Proposed skill | Builds on |
-| --- | --- |
-| `run-discovery-workshop` | [Run a discovery workshop](run-customer-discovery-workshop.md) |
-| `design-evaluation-harness` | [Build an AI evaluation harness](../tutorials/build-ai-evaluation-harness.md), `evaluations/` |
-| `plan-production-rollout` | [Deploy a production agent](../tutorials/deploy-production-agent.md) |
-| `troubleshoot-live-issue` | [Investigate production regressions](investigate-production-regressions.md) |
-| `assess-fde-competency` | [Competency matrix](../reference/fde-competency-matrix.md), [assessment rubric](../reference/fde-assessment-rubric.md) |
+Check the [skill catalog](../reference/agent-skills.md) first. The catalog
+includes environment assessment, architecture, evaluation, rollout, incident
+response, adoption, feedback, reuse and competency assessment. Extend an
+existing workflow when the desired result and evidence are the same.
 
 ## 2. Tie each skill to this repository
 
@@ -40,7 +34,7 @@ Each `SKILL.md` should define:
 
 ## 5. Validate and maintain
 
-- Add a unit test in `tests/unit` that checks every skill has valid
+- Run `tests/unit/test_skills.py` to check every skill has valid
   frontmatter (`name`, `description`), a unique name matching its folder, and
   links that resolve.
 - Keep the table in [Agent skills](../reference/agent-skills.md) in sync with
@@ -52,4 +46,4 @@ Each `SKILL.md` should define:
 
 - Every skill has a template, a checklist and a repository link.
 - The validation test passes under `make test`.
-- `make docs` builds without broken links.
+- `make docs-build` builds without broken links.

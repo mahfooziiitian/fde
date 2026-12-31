@@ -10,8 +10,8 @@ and its cases are in `evaluations/rag-cases.json`. All data is synthetic.
 uv run python examples/rag/rag.py
 ```
 
-Expect `{"passed": 5, "total": 5}`. Three questions return a cited document.
-A question with no support and a one-word query both abstain.
+Expect `{"passed": 6, "total": 6}`. Three questions return a cited document.
+An unsupported question, a one-word query and a tie all defer.
 
 ## 2. Read the pipeline
 

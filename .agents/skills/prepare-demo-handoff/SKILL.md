@@ -34,3 +34,17 @@ Include only the sections that fit the task:
 
 Never claim a demo was executed or verified unless it was actually run.
 Protect credentials and customer data; use approved sample data.
+
+## Output for the [repository exercise](../../../docs/how-to-guides/enable-customer-teams.md)
+
+Prerequisites, runbook, expected results, recovery and ownership.
+
+## Example
+
+**Prompt** — Can another engineer restore the desk?
+
+Have a peer run the outage drill, recover the service and verify both citations.
+
+## Done when
+
+- [ ] A peer has rehearsed the runbook or rehearsal remains explicitly pending.

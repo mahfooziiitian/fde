@@ -11,3 +11,6 @@ compare an optional local model that may only confirm or defer. Follow the
 [evaluation harness tutorial](../../docs/tutorials/build-ai-evaluation-harness.md).
 The retrieval-with-abstention pattern in [`examples/rag`](../rag/) uses cases
 from [`evaluations/`](../../evaluations/).
+
+Run `make test PYTEST_ARGS="-k test_cases --no-cov"` for the desk cases in
+`evaluations/agent-cases.json`. With a running lab, `make mcp-demo` checks tool access.

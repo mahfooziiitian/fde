@@ -6,7 +6,7 @@ Draw the three sources in `lab/service.py`. The ticket export owns the issue, th
 2. Omit the header, then try south-demo on 102. Expect 401 and 404 respectively. Explain why a caller-supplied region parameter cannot establish access.
 3. In a test snapshot add C9 to the north CRM. Query the join again. Only north 103 should gain a matching account. Record who could authorize this repair.
 4. Run `make test PYTEST_ARGS="-k overlapping_pages --no-cov"`. In
-   `tests/test_connector.py` the fake helpdesk times out three times on page
+   `tests/unit/test_connector.py` the fake helpdesk times out three times on page
    two. The adapter keeps its cursor, reopens the database and resumes with
    a one-record overlap. Compare four current tickets and five delivery
    notices against a fresh snapshot.

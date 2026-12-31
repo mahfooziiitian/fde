@@ -37,3 +37,17 @@ universal folder layout.
 - Preserve repository-specific naming and casing conventions.
 - Summarize new or changed paths and mention any remaining path references that
   could not be verified.
+
+## Output for the [repository exercise](../../../docs/explanation/support-desk-architecture.md)
+
+Owning component, path, affected references and focused check.
+
+## Example
+
+**Prompt** — Where does the import retry test belong?
+
+Place the isolated fake-page test beside tests/unit/test_connector.py.
+
+## Done when
+
+- [ ] The chosen path follows nearby conventions and tests discover it.
