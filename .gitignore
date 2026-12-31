@@ -156,3 +156,34 @@ cython_debug/
 
 lab/node_modules/
 lab/dist/
+
+lab/coverage/
+lab/test-results/
+*.sqlite*
+
+# Ruff and pre-commit caches
+.ruff_cache/
+
+# Environment files and secrets (keep templates tracked)
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Docker Compose overrides
+lab/compose.override.yaml
+
+# Node tooling
+npm-debug.log*
+*.tsbuildinfo
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch
+tmp/
