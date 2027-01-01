@@ -2,6 +2,9 @@
 
 These examples use the [support desk scenario](../tutorials/end-to-end-customer-engagement.md). Replace each illustrative value with an agreed observation. Record the owner and date with every decision.
 
+Use [Scope the real problem and write a durable SOW](../how-to-guides/scope-fde-work-and-write-sow.md)
+to turn discovery evidence into an agreed delivery boundary.
+
 ## Pilot statement of work
 
 | Field | Sample entry |

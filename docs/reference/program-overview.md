@@ -20,6 +20,10 @@ Use the [rubric](fde-assessment-rubric.md) to identify work to repeat.
 Publish only material you own or have permission to share. The repository
 license reserves rights to the included code and documentation.
 
+See the [business requirements](fde-competency-program-brd.md) and
+[technical design](../explanation/fde-competency-program-tdd.md) for the
+competency program's intended outcomes and content architecture.
+
 ## Role coverage
 
 | Role | Work to demonstrate | Example evidence |

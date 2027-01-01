@@ -2,6 +2,10 @@
 
 Draw the three sources in `lab/service.py`. The ticket export owns the issue, the CRM owns account membership and the knowledge base owns approved wording. SQLite stands in for the three systems.
 
+This is a synthetic rehearsal, not a connection to customer infrastructure. For
+an authorized real-system engagement, follow
+[Enterprise integration: connecting to customer systems](../how-to-guides/integrate-customer-systems-safely.md).
+
 1. Call the running [desk](end-to-end-customer-engagement.md) with `curl -i -H 'Authorization: Bearer north-demo' http://127.0.0.1:18080/tickets/101`. Repeat with south-demo. Record the two citations.
 2. Omit the header, then try south-demo on 102. Expect 401 and 404 respectively. Explain why a caller-supplied region parameter cannot establish access.
 3. In a test snapshot add C9 to the north CRM. Query the join again. Only north 103 should gain a matching account. Record who could authorize this repair.

@@ -9,6 +9,8 @@ and tradeoffs without focusing on a step-by-step task.
   summarizes ten working principles and how they trade off.
 - [The FDE engagement lifecycle](fde-engagement-lifecycle.md)
   walks through six phases from discovery to handoff.
+- [Technical design: FDE competency program](fde-competency-program-tdd.md)
+  explains how the competency map, exercises, and assessment fit together.
 - [AI engineering frontier](ai-engineering-frontier.md) maps current agent
   engineering topics to focused learning material.
 - [Agent teams and bounded improvement](agent-teams-and-recursive-improvement.md)

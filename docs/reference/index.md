@@ -5,6 +5,7 @@ interfaces, options, and project resources.
 
 - [Agent skills](agent-skills.md)
 - [FDE and AI Architect skills employers can assess](fde-ai-architect-skills.md)
+- [Business requirements: FDE competency program](fde-competency-program-brd.md)
 - [FDE self-study curriculum](program-overview.md)
 - [FDE glossary](fde-glossary.md)
 - [FDE compared with related roles](fde-vs-related-roles.md)

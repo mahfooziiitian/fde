@@ -90,6 +90,9 @@ nav:
       - Submit actionable product feedback: how-to-guides/submit-product-feedback.md
       - Responsible agent engineering: how-to-guides/responsible-agent-engineering.md
       - Run a discovery workshop: how-to-guides/run-customer-discovery-workshop.md
+      - Scope the real problem and write a durable SOW: how-to-guides/scope-fde-work-and-write-sow.md
+      - "Enterprise integration: connecting to customer systems": how-to-guides/integrate-customer-systems-safely.md
+      - Rapid prototyping for an FDE engagement: how-to-guides/rapid-prototyping-for-fde.md
       - Move a prototype to production: how-to-guides/move-a-prototype-to-production.md
       - Troubleshoot a live issue: how-to-guides/troubleshoot-a-live-customer-issue.md
       - Enable customer teams: how-to-guides/enable-customer-teams.md
@@ -108,6 +111,7 @@ nav:
       - Production readiness checklist: reference/production-readiness-checklist.md
       - Agent skills: reference/agent-skills.md
       - FDE and AI Architect skills: reference/fde-ai-architect-skills.md
+      - FDE competency program business requirements: reference/fde-competency-program-brd.md
       - FDE self-study curriculum: reference/program-overview.md
       - FDE glossary: reference/fde-glossary.md
       - FDE vs related roles: reference/fde-vs-related-roles.md
@@ -115,6 +119,7 @@ nav:
       - Overview: explanation/index.md
       - Principles of forward deployed engineering: explanation/fde-principles.md
       - The FDE engagement lifecycle: explanation/fde-engagement-lifecycle.md
+      - FDE competency program technical design: explanation/fde-competency-program-tdd.md
       - Support desk architecture: explanation/support-desk-architecture.md
       - Enterprise integration patterns: explanation/enterprise-architecture-patterns.md
       - How industry workflows change the design: explanation/industry-domain-knowledge.md

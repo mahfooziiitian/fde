@@ -14,3 +14,5 @@ Record owner, evidence date, status and fallback for each dependency before prom
 
 A critical unknown blocks the affected rollout stage. Use the
 [readiness checklist](production-readiness-checklist.md) for release evidence.
+For execution steps to connect a real customer system, see
+[Enterprise integration: connecting to customer systems](../how-to-guides/integrate-customer-systems-safely.md).

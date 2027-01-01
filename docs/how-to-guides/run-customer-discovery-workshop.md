@@ -32,4 +32,5 @@ Send a one-page summary within a day containing:
 - Proposed first proof of concept and decision date
 
 Confirm it with the customer before building. Keep it as the reference for
-scope changes.
+scope changes. Use the confirmed summary to write a bounded
+[statement of work](scope-fde-work-and-write-sow.md).

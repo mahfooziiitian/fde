@@ -5,6 +5,9 @@ assume the reader has basic familiarity with the subject.
 
 - [Responsible agent engineering: security, evaluations, and observability](responsible-agent-engineering.md)
 - [Run a customer discovery workshop](run-customer-discovery-workshop.md)
+- [Scope the real problem and write a durable SOW](scope-fde-work-and-write-sow.md)
+- [Enterprise integration: connecting to customer systems](integrate-customer-systems-safely.md)
+- [Rapid prototyping for an FDE engagement](rapid-prototyping-for-fde.md)
 - [Move a prototype to production](move-a-prototype-to-production.md)
 - [Troubleshoot a live customer issue](troubleshoot-a-live-customer-issue.md)
 - [Enable a customer team to own the solution](enable-customer-teams.md)
